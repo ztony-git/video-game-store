@@ -1,6 +1,7 @@
 package org.yearup.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "categories")
@@ -12,9 +13,11 @@ public class Category
     private int categoryId;
 
     @Column(name = "name")
+    @NotBlank(message = "Category name can not be blank.")
     private String name;
 
     @Column(name = "description")
+    @NotBlank(message = "Category description can not be blank.")
     private String description;
 
     public Category()
