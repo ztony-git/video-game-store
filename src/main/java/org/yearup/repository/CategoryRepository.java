@@ -5,6 +5,6 @@ import org.springframework.stereotype.Repository;
 import org.yearup.models.Category;
 
 @Repository
-public interface CategoryRepository extends JpaRepository<Category, Integer>
-{
+public interface CategoryRepository extends JpaRepository<Category, Integer> {
+    boolean existsByName(String name);
 }
