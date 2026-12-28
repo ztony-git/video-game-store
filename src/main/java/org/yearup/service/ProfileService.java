@@ -18,4 +18,8 @@ public class ProfileService
     {
         return profileRepository.save(profile);
     }
+
+    public Profile getProfileById(int id) {
+        return profileRepository.findById(id).orElse(null);
+    }
 }
