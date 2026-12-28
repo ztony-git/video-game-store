@@ -3,7 +3,8 @@ package org.yearup.models;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -18,7 +19,7 @@ public class Order {
     private int userId;
 
     @Column(name = "date")
-    private Date date;
+    private LocalDateTime date;
 
     @Column(name = "address")
     private String address;
@@ -26,15 +27,20 @@ public class Order {
     @Column(name = "city")
     private String city;
 
+    @Column(name = "state")
+    private String state;
+
     @Column(name = "zip")
     private String zip;
 
     @Column(name = "shipping_amount")
     private BigDecimal shippingAmount;
 
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderLineItem> orderLineItems;
 
     public Order() {
+        orderLineItems = new ArrayList<OrderLineItem>();
     }
 
     public int getOrderId() {
@@ -53,11 +59,11 @@ public class Order {
         this.userId = userId;
     }
 
-    public Date getDate() {
+    public LocalDateTime getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 
@@ -75,6 +81,14 @@ public class Order {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
     }
 
     public String getZip() {
@@ -103,5 +117,6 @@ public class Order {
 
     public void add(OrderLineItem orderLineItem) {
         this.orderLineItems.add(orderLineItem);
+        orderLineItem.setOrder(this);
     }
 }
