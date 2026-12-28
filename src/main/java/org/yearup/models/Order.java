@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(name = "orders")
@@ -31,10 +32,12 @@ public class Order {
     @Column(name = "shipping_amount")
     private BigDecimal shippingAmount;
 
+    private List<OrderLineItem> orderLineItems;
+
     public Order() {
     }
 
-    public int getOrderId() {
+    public int setOrderId() {
         return orderId;
     }
 
@@ -88,5 +91,17 @@ public class Order {
 
     public void setShippingAmount(BigDecimal shippingAmount) {
         this.shippingAmount = shippingAmount;
+    }
+
+    public List<OrderLineItem> getOrderLineItems() {
+        return orderLineItems;
+    }
+
+    public void setOrderLineItems(List<OrderLineItem> orderLineItems) {
+        this.orderLineItems = orderLineItems;
+    }
+
+    public void add(OrderLineItem orderLineItem) {
+        this.orderLineItems.add(orderLineItem);
     }
 }
