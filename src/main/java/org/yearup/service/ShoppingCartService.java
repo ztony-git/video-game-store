@@ -62,4 +62,26 @@ public class ShoppingCartService
 
         return getByUserId(userId);
     }
+
+    public ShoppingCart update(CartItem cartItem, int productId, int userId) {
+        CartItem existingCartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if  (existingCartItem == null) {
+            return null;
+        }
+
+        existingCartItem.setQuantity(cartItem.getQuantity());
+        shoppingCartRepository.save(existingCartItem);
+
+        return getByUserId(userId);
+    }
+
+    public ShoppingCart delete(int userId) {
+        List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
+        for (CartItem cartItem : cartItems) {
+            shoppingCartRepository.delete(cartItem);
+        }
+
+        return getByUserId(userId);
+    }
 }
