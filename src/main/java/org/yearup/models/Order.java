@@ -37,11 +37,11 @@ public class Order {
     public Order() {
     }
 
-    public int setOrderId() {
+    public int getOrderId() {
         return orderId;
     }
 
-    public void setId(int orderId) {
+    public void setOrderId(int orderId) {
         this.orderId = orderId;
     }
 
