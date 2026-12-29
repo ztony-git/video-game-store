@@ -39,11 +39,11 @@ public class OrderControllerTest {
     }
 
     @Test
-    @WithMockUser(username = "T")
+    @WithMockUser(username = "A")
     void postOrder_UserLoggedIn_ReturnsCreated() throws Exception {
         User user = mock(User.class);
         when(user.getId()).thenReturn(200);
-        when(userService.getByUserName("T")).thenReturn(user);
+        when(userService.getByUserName("A")).thenReturn(user);
         when(orderService.postOrder(200)).thenReturn(new Order());
 
         mockMvc.perform(post("/orders")).andExpect(status().isCreated());
