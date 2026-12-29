@@ -1,25 +1,18 @@
 package org.yearup.controller;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.yearup.controllers.OrderController;
-import org.yearup.repository.OrderLineItemRepository;
-import org.yearup.repository.OrderRepository;
-import org.yearup.repository.ProfileRepository;
+import org.yearup.models.Order;
+import org.yearup.models.User;
 import org.yearup.service.OrderService;
-import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
 
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -35,10 +28,26 @@ public class OrderControllerTest {
     @MockitoBean
     private OrderService orderService;
 
+    @MockitoBean
+    private UserService userService;
+
     @Test
     void postOrder_NoUserLoggedIn_ThrowsBADREQUEST() throws Exception {
         mockMvc.perform(post("/orders")).andExpect(status().isUnauthorized());
 
         verifyNoInteractions(orderService);
+    }
+
+    @Test
+    @WithMockUser(username = "T")
+    void postOrder_UserLoggedIn_ReturnsCreated() throws Exception {
+        User user = mock(User.class);
+        when(user.getId()).thenReturn(200);
+        when(userService.getByUserName("T")).thenReturn(user);
+        when(orderService.postOrder(200)).thenReturn(new Order());
+
+        mockMvc.perform(post("/orders")).andExpect(status().isCreated());
+
+        verify(orderService, times(1)).postOrder(200);
     }
 }
