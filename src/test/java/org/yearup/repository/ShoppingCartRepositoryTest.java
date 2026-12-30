@@ -29,5 +29,15 @@ public class ShoppingCartRepositoryTest {
         assertNotNull(actual, "Because user cart should exist in the database.");
     }
 
+    @Test
+    void findByUserIdAndProductId_shouldReturn_userCartItem() {
+        int userId = 2;
+        int productId = 1;
+
+        CartItem actual = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        assertNotNull(actual, "Because user cart should exist in the database.");
+    }
+
 
 }

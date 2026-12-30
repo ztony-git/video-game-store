@@ -30,5 +30,6 @@ VALUES  ('Smartphone',       499.99, 1, 'A powerful and feature-rich smartphone 
         ('Kitchen Knife Set', 59.99, 3, 'A set of sharp and durable knives for effortless food preparation.',     'knife-set.jpg',      40, 1, 'Silver');
 
 INSERT INTO shopping_cart (user_id, product_id, quantity)
-VALUES (1, 3, 4);
+VALUES  (1, 3, 4),
+        (2, 1, 3);
 
